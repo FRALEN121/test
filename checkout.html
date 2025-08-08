@@ -1,0 +1,85 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout • AgroTumbes</title>
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/settings.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/checkout.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="index.html"><img src="assets/logo.png" alt="AgroTumbes logo"> AgroTumbes</a>
+    <nav>
+      <a href="productos.html">Productos</a>
+      <a href="productores.html">Productores</a>
+      <a class="cart-icon" href="carrito.html">🛒 <span class="cart-badge">0</span></a>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <h2>Finaliza tu pedido</h2>
+  <div style="display:grid;grid-template-columns:1.2fr .8fr;gap:16px;max-width:100%;align-items:start">
+    <div>
+      <form id="checkout-form">
+        <label>Nombre y Apellido<br><input name="nombre" required></label><br><br>
+        <label>Teléfono<br><input name="telefono" required></label><br><br>
+        <label>Dirección<br><input name="direccion" required></label><br><br>
+        <label>Ciudad/Distrito<br><input name="ciudad" required></label><br><br>
+        <label>Método de pago<br>
+          <select name="pago" required>
+            <option value="Yape/Plin">Yape/Plin</option>
+            <option value="Tarjeta (Culqi)">Tarjeta (Culqi)</option>
+            <option value="Contra entrega">Contra entrega</option>
+          </select>
+        </label><br><br>
+        <button class="btn" type="submit">Enviar pedido por WhatsApp</button>
+        <p><small class="muted">Al hacer clic, se abrirá WhatsApp con el detalle del pedido para confirmar pago y entrega.</small></p>
+      </form>
+    </div>
+    <div>
+      <h3>Resumen</h3>
+      <table>
+        <thead><tr><th>Producto</th><th>Precio</th><th>Cant.</th><th>Subtotal</th><th></th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <p><b>Total: <span id="total">-</span></b></p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container cols">
+    <div>
+      <h3>AgroTumbes</h3>
+      <p>Del campo tumbesino a tu mesa. Compras directas a pequeños productores.</p>
+      <small class="muted">Proyecto escolar • Tumbes, Perú</small>
+    </div>
+    <div>
+      <h4>Enlaces</h4>
+      <p><a href="productos.html">Ver productos</a><br>
+      <a href="productores.html">Conoce a los productores</a><br>
+      <a href="terminos.html">Términos</a> • <a href="privacidad.html">Privacidad</a></p>
+    </div>
+    <div>
+      <h4>Contacto</h4>
+      <p>WhatsApp: <a id="wa-foot" href="#">Escríbenos</a></p>
+    </div>
+  </div>
+  <script>
+    document.addEventListener("DOMContentLoaded", ()=>{
+      const cfg = window.AGRO_CONFIG;
+      if (cfg) document.getElementById("wa-foot").href = "https://wa.me/" + cfg.adminWhatsApp.replace(/[^\d+]/g,"");
+    });
+  </script>
+</footer>
+
+</body>
+</html>

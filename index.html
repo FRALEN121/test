@@ -1,0 +1,87 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgroTumbes • Marketplace</title>
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/settings.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/cart.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="index.html"><img src="assets/logo.png" alt="AgroTumbes logo"> AgroTumbes</a>
+    <nav>
+      <a href="productos.html">Productos</a>
+      <a href="productores.html">Productores</a>
+      <a class="cart-icon" href="carrito.html">🛒 <span class="cart-badge">0</span></a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1>Del campo de Tumbes a tu mesa</h1>
+    <p>Compra <b>arroz</b>, <b>plátano</b> y derivados directamente a productores tumbesinos. Precios justos, productos auténticos.</p>
+    <a href="productos.html" class="btn">Ver productos</a>
+  </div>
+</section>
+<div class="container">
+  <h2>Productos destacados</h2>
+  <div class="grid" id="destacados"></div>
+  <script>
+    (async ()=>{
+      const prods = await loadJSON("data/products.json");
+      const top = prods.slice(0,4);
+      const grid = document.getElementById("destacados");
+      top.forEach(p=>{
+        const el = document.createElement("div");
+        el.className="card";
+        el.innerHTML = `
+          <img src="${p.image}" alt="${p.name}">
+          <div class="card-body">
+            <h3>${p.name}</h3>
+            <p class="price">${formatMoney(p.price)} <span class="unit">/ ${p.unit}</span></p>
+            <p class="producer">👩‍🌾 ${p.producer_name}</p>
+            <button class="btn">Añadir</button>
+          </div>`;
+        el.querySelector("button").addEventListener("click", ()=>addToCart(p,1));
+        grid.appendChild(el);
+      });
+    })();
+  </script>
+  <img src="assets/hero.png" alt="AgroTumbes" style="width:100%;border-radius:12px;border:1px solid #e5e7eb;margin:16px 0;">
+</div>
+
+<footer>
+  <div class="container cols">
+    <div>
+      <h3>AgroTumbes</h3>
+      <p>Del campo tumbesino a tu mesa. Compras directas a pequeños productores.</p>
+      <small class="muted">Proyecto escolar • Tumbes, Perú</small>
+    </div>
+    <div>
+      <h4>Enlaces</h4>
+      <p><a href="productos.html">Ver productos</a><br>
+      <a href="productores.html">Conoce a los productores</a><br>
+      <a href="terminos.html">Términos</a> • <a href="privacidad.html">Privacidad</a></p>
+    </div>
+    <div>
+      <h4>Contacto</h4>
+      <p>WhatsApp: <a id="wa-foot" href="#">Escríbenos</a></p>
+    </div>
+  </div>
+  <script>
+    document.addEventListener("DOMContentLoaded", ()=>{
+      const cfg = window.AGRO_CONFIG;
+      if (cfg) document.getElementById("wa-foot").href = "https://wa.me/" + cfg.adminWhatsApp.replace(/[^\d+]/g,"");
+    });
+  </script>
+</footer>
+
+</body>
+</html>

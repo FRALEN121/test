@@ -1,0 +1,52 @@
+
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacidad • AgroTumbes</title>
+<link rel="stylesheet" href="css/styles.css"><script src="js/settings.js"></script></head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="index.html"><img src="assets/logo.png" alt="AgroTumbes logo"> AgroTumbes</a>
+    <nav>
+      <a href="productos.html">Productos</a>
+      <a href="productores.html">Productores</a>
+      <a class="cart-icon" href="carrito.html">🛒 <span class="cart-badge">0</span></a>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+<h2>Política de Privacidad (MVP)</h2>
+<p>Este sitio almacena localmente información mínima del carrito en su navegador (LocalStorage). Los datos personales ingresados en el checkout se envían a través de WhatsApp al administrador para coordinar su pedido.</p>
+<p>Para la versión productiva, se integrarán pasarelas de pago certificadas y se cumplirán las normas de protección de datos.</p>
+</div>
+
+<footer>
+  <div class="container cols">
+    <div>
+      <h3>AgroTumbes</h3>
+      <p>Del campo tumbesino a tu mesa. Compras directas a pequeños productores.</p>
+      <small class="muted">Proyecto escolar • Tumbes, Perú</small>
+    </div>
+    <div>
+      <h4>Enlaces</h4>
+      <p><a href="productos.html">Ver productos</a><br>
+      <a href="productores.html">Conoce a los productores</a><br>
+      <a href="terminos.html">Términos</a> • <a href="privacidad.html">Privacidad</a></p>
+    </div>
+    <div>
+      <h4>Contacto</h4>
+      <p>WhatsApp: <a id="wa-foot" href="#">Escríbenos</a></p>
+    </div>
+  </div>
+  <script>
+    document.addEventListener("DOMContentLoaded", ()=>{
+      const cfg = window.AGRO_CONFIG;
+      if (cfg) document.getElementById("wa-foot").href = "https://wa.me/" + cfg.adminWhatsApp.replace(/[^\d+]/g,"");
+    });
+  </script>
+</footer>
+
+</body></html>
